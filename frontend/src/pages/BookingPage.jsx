@@ -24,7 +24,7 @@ export default function BookingPage() {
   const [error, setError] = useState("");
   const [confirmed, setConfirmed] = useState(null);
 
-  const userId = localStorage.getItem("user_id");
+  const token = localStorage.getItem("token");
 
   if (!flight) return (
     <div style={{ textAlign: "center", padding: "4rem", color: "#888" }}>
@@ -35,11 +35,11 @@ export default function BookingPage() {
     </div>
   );
 
-  if (!userId) return (
+  if (!token) return (
     <div style={{ textAlign: "center", padding: "4rem", color: "#888" }}>
       Please{" "}
-      <button onClick={() => navigate("/register")} style={{ color: "#0077b6", background: "none", fontWeight: "700" }}>
-        register
+      <button onClick={() => navigate("/login")} style={{ color: "#0077b6", background: "none", fontWeight: "700" }}>
+        login
       </button>{" "}
       to book a flight.
     </div>
@@ -50,7 +50,7 @@ export default function BookingPage() {
     setError("");
     setLoading(true);
     try {
-      const booking = await api.createBooking(userId, { flight_id: flight.id, seat_number: seatNumber || null });
+      const booking = await api.createBooking({ flight_id: flight.id, seat_number: seatNumber || null });
       setConfirmed(booking);
     } catch (err) {
       setError(err.message);

@@ -1,4 +1,5 @@
 from collections.abc import AsyncGenerator
+from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy import create_engine
 from app.core.config import settings
@@ -29,6 +30,8 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         try:
             yield session
             await session.commit()
+        except HTTPException:
+            raise
         except Exception:
             await session.rollback()
             raise

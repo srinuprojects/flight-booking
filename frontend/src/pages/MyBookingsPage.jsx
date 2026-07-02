@@ -17,15 +17,15 @@ const STATUS_STYLES = {
 
 export default function MyBookingsPage() {
   const navigate = useNavigate();
-  const userId = localStorage.getItem("user_id");
+  const token = localStorage.getItem("token");
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("all");
 
   useEffect(() => {
-    if (!userId) { navigate("/register"); return; }
-    api.getMyBookings(userId)
+    if (!token) { navigate("/login"); return; }
+    api.getMyBookings()
       .then(setBookings)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));

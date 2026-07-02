@@ -17,8 +17,11 @@ export default function RegisterPage() {
     setError("");
     setLoading(true);
     try {
-      const user = await api.register(form);
-      localStorage.setItem("user_id", user.id);
+      await api.register(form);
+      // Auto-login after register
+      const { access_token } = await api.login({ email: form.email, password: form.password });
+      localStorage.setItem("token", access_token);
+      const user = await api.getMe();
       localStorage.setItem("user_name", user.full_name);
       navigate("/flights");
     } catch (err) {

@@ -11,13 +11,13 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const userId = localStorage.getItem("user_id");
+  const token = localStorage.getItem("token");
   const userName = localStorage.getItem("user_name");
 
   function handleLogout() {
-    localStorage.removeItem("user_id");
+    localStorage.removeItem("token");
     localStorage.removeItem("user_name");
-    navigate("/register");
+    navigate("/login");
   }
 
   return (
@@ -70,7 +70,7 @@ export default function Navbar() {
 
       {/* Auth */}
       <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-        {userId ? (
+        {token ? (
           <>
             <Link to="/my-bookings" style={{
               fontSize: "0.9rem", fontWeight: "600", color: "#555",
@@ -92,7 +92,7 @@ export default function Navbar() {
             </button>
           </>
         ) : (
-          <Link to="/register" style={{
+          <Link to="/login" style={{
             padding: "8px 20px",
             background: "linear-gradient(135deg, #00b4d8, #0077b6)",
             color: "#fff",
